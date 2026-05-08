@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base resets ── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply bg-slate-50 text-slate-900 font-sans transition-colors duration-300;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .dark body,
+  .dark {
+    @apply bg-cosmic-900 text-slate-100;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-slate-400 dark:bg-slate-600 rounded-full; }
+}
+
+/* ── Reusable component classes ── */
+@layer components {
+  /* Card base */
+  .card {
+    @apply bg-white dark:bg-cosmic-800 rounded-2xl shadow-md border border-slate-100 dark:border-cosmic-600
+           transition-all duration-200;
+  }
+
+  .card-hover {
+    @apply hover:shadow-xl hover:-translate-y-0.5;
+  }
+
+  /* Glass effect */
+  .glass {
+    @apply bg-white/70 dark:bg-cosmic-800/70 backdrop-blur-md border border-white/20 dark:border-white/10;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-space-500 to-indigo-400 bg-clip-text text-transparent;
+  }
+
+  /* Stat card glow */
+  .stat-card {
+    @apply card card-hover p-5 flex flex-col gap-1;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl font-medium text-sm
+           transition-all duration-150 cursor-pointer select-none;
+  }
+
+  .btn-primary {
+    @apply btn bg-space-600 hover:bg-space-500 text-white shadow-sm hover:shadow-space-500/30;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent hover:bg-slate-100 dark:hover:bg-cosmic-700 text-slate-600 dark:text-slate-300;
+  }
+
+  .btn-icon {
+    @apply btn p-2 rounded-xl;
+  }
+
+  /* Input */
+  .input {
+    @apply w-full px-4 py-2.5 rounded-xl text-sm bg-slate-100 dark:bg-cosmic-700
+           border border-slate-200 dark:border-cosmic-600
+           text-slate-900 dark:text-slate-100
+           placeholder-slate-400 dark:placeholder-slate-500
+           focus:outline-none focus:ring-2 focus:ring-space-500/50
+           transition duration-150;
+  }
+
+  /* Select */
+  .select {
+    @apply input appearance-none cursor-pointer pr-8;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  /* Skeleton */
+  .skeleton {
+    @apply animate-pulse bg-slate-200 dark:bg-cosmic-700 rounded-lg;
+  }
+
+  /* Chat bubbles */
+  .bubble-user {
+    @apply bg-space-600 text-white rounded-2xl rounded-br-sm px-4 py-2.5 text-sm max-w-[80%] self-end;
+  }
+
+  .bubble-bot {
+    @apply bg-slate-100 dark:bg-cosmic-700 text-slate-900 dark:text-slate-100
+           rounded-2xl rounded-bl-sm px-4 py-2.5 text-sm max-w-[80%] self-start;
+  }
+}
+
+/* ── Leaflet overrides ── */
+.leaflet-container {
+  @apply rounded-2xl;
+  z-index: 0;
+}
+
+.leaflet-control-zoom {
+  @apply border-0 shadow-lg;
+}
+
+.leaflet-control-zoom a {
+  @apply dark:bg-cosmic-800 dark:text-white dark:border-cosmic-600;
+}
+
+/* ── Recharts overrides ── */
+.recharts-tooltip-wrapper { outline: none !important; }
+
+/* ── Animations ── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.typing-dot {
+  animation: blink 1.2s infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* ISS satellite pulse */
+@keyframes satellite-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(99,102,241,0.7); }
+  70% { box-shadow: 0 0 0 12px rgba(99,102,241,0); }
+  100% { box-shadow: 0 0 0 0 rgba(99,102,241,0); }
+}
+
+.iss-marker {
+  animation: satellite-pulse 2s infinite;
+}
